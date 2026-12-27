@@ -36,7 +36,10 @@ jobs:
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
-      - run: deno test --allow-net --allow-env supabase/functions/
+      # Die Edge-Function-Tests importieren nur per URL. Ohne "none" erwartet
+      # Deno wegen der package.json im Root ein node_modules/ und bricht beim
+      # Type-Check ab ("Could not find @types/node").
+      - run: deno test --node-modules-dir=none --allow-net --allow-env supabase/functions/
 
   sweep:
     name: test-data-sweep
